@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Para May · Nuestros 5 meses · El amor de mi vida</title>
+    <!-- Fuentes románticas y elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (iconos delicados) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf8f0 0%, #fef4e8 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #2c221b;
+            padding: 2rem 1rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Fondo sutil con textura de corazones y luz */
+        .bg-romantico {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.2;
+            background-image: radial-gradient(circle at 20% 40%, rgba(215, 130, 100, 0.15) 2%, transparent 2.5%);
+            background-size: 45px 45px;
+        }
+
+        /* Decoración flotante suave */
+        .floating-hearts {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .floating-hearts-left {
+            position: fixed;
+            top: 15%;
+            left: 15px;
+            font-size: 2.2rem;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        /* Contenedor principal de la carta */
+        .carta-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(255, 252, 245, 0.96);
+            backdrop-filter: blur(1px);
+            border-radius: 48px;
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(230, 190, 150, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.25s ease;
+        }
+
+        /* Encabezado con romanticismo */
+        .header-amor {
+            background: linear-gradient(125deg, #9b4b3c 0%, #c06a4a 100%);
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 6px solid #fad5a5;
+            position: relative;
+        }
+
+        .header-amor::before {
+            content: "✦";
+            font-size: 2.5rem;
+            color: #fff1cf;
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            opacity: 0.5;
+        }
+        .header-amor::after {
+            content: "✦";
+            font-size: 2.5rem;
+            color: #fff1cf;
+            position: absolute;
+            bottom: 10px;
+            right: 30px;
+            opacity: 0.5;
+        }
+
+        .icon-corazon {
+            font-size: 3.8rem;
+            color: #ffecd6;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-amor h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #fff7e8;
+            letter-spacing: 2px;
+            margin: 0.5rem 0 0.25rem;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .header-amor p {
+            color: #ffefd6;
+            font-weight: 400;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Contenido de la carta */
+        .contenido-carta {
+            padding: 2.8rem 2.5rem;
+        }
+
+        .fecha {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #b28664;
+            border-bottom: 1px solid #f3e0ca;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .saludo {
+            font-size: 1.9rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: #aa5e3e;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid #e6b17e;
+            padding-left: 1.3rem;
+        }
+
+        .mensaje {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #2f2a26;
+        }
+
+        .mensaje p {
+            margin-bottom: 1.5rem;
+        }
+
+        .resaltado-suave {
+            background: linear-gradient(120deg, #ffe3c9 0%, #ffe3c9 40%, transparent);
+            padding: 0 0.2rem;
+            font-weight: 500;
+            color: #b34e2a;
+            font-style: normal;
+        }
+
+        .fecha-especial {
+            font-weight: 600;
+            color: #bc6f42;
+            background: #fff2e4;
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .cita-corazon {
+            text-align: center;
+            margin: 1.8rem 0;
+            font-size: 2rem;
+            color: #e6875a;
+            letter-spacing: 6px;
+        }
+
+        /* Recuadro de recuerdos */
+        .recuerdos-box {
+            background: #fffaf3;
+            border-radius: 40px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0;
+            border-left: 8px solid #dc8a62;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+
+        .recuerdos-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            color: #a35330;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recuerdos-box ul {
+            list-style: none;
+        }
+
+        .recuerdos-box li {
+            margin-bottom: 1.1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #3b2d24;
+        }
+
+        .recuerdos-box li i {
+            color: #dc8a62;
+            font-size: 1.25rem;
+            margin-top: 3px;
+        }
+
+        .cita-poetica {
+            background: #fef3e8;
+            border-radius: 48px;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #7f4f34;
+            box-shadow: inset 0 0 0 1px #fae2cd, 0 8px 18px rgba(0,0,0,0.02);
+        }
+
+        .firma {
+            margin-top: 2.8rem;
+            padding-top: 1.5rem;
+            text-align: right;
+            border-top: 2px dashed #f0d5b5;
+            font-size: 1.1rem;
+        }
+
+        .firma .nombre {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #b45a36;
+            margin-top: 8px;
+        }
+
+        .footer-love {
+            background: #fff1e2;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a57658;
+            border-top: 1px solid #f3dfca;
+            letter-spacing: 0.3px;
+        }
+
+        /* Botón especial */
+        .btn-corazon-latido {
+            text-align: center;
+            margin: 25px 0 10px;
+        }
+        .btn-amor {
+            background: linear-gradient(95deg, #c47652, #b05d3a);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 5px 0 #75432a;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+        .btn-amor:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #75432a;
+        }
+
+        @media (max-width: 650px) {
+            .contenido-carta {
+                padding: 1.8rem;
+            }
+            .saludo {
+                font-size: 1.5rem;
+            }
+            .header-amor h1 {
+                font-size: 2rem;
+            }
+            .recuerdos-box {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-romantico"></div>
+<div class="floating-hearts">
+    ✧ ˚₊‧⁺˖ ♡ ⁺˖‧₊˚ ✧
+</div>
+<div class="floating-hearts-left">
+    ♡ 𓆩♡𓆪
+</div>
+
+<div class="carta-container">
+    <div class="header-amor">
+        <div class="icon-corazon">
+            <i class="fas fa-heart"></i> ✦ <i class="fas fa-infinity"></i> ✦ <i class="fas fa-heart"></i>
+        </div>
+        <h1>Cinco meses a su lado</h1>
+        <p>Y aún así, cada día me enamoro más</p>
+    </div>
+
+    <div class="contenido-carta">
+        <div class="fecha">
+            <i class="far fa-calendar-alt"></i> Sábado, 20 de marzo · Nuestro quinto mes
+        </div>
+        <div class="saludo">
+            Para May, mi amor, mi niña hermosa:
+        </div>
+        <div class="mensaje">
+            <p>Amor… no sé ni por dónde empezar, porque cuando pienso en usted, en todo lo que hemos vivido, en todo lo que siento… simplemente me quedo corto con las palabras. Pero aun así lo voy a intentar, porque usted merece saber todo lo que pasa por mi corazón.</p>
+            <p>Desde el momento en que la vi ese <span class="resaltado-suave">28 de febrero</span>, supe que ese día iba a ser especial. Y no me equivoqué. La pasamos tan lindo, hicimos esas cositas que siempre quisimos, esos momentos que uno imagina pero que cuando los vive… son mil veces más hermosos. Cada risa, cada mirada, cada abrazo, cada beso… todo quedó grabado en mí. Y hasta las pequeñas aventuras, como lo del teléfono perdido <i class="fas fa-smile-wink"></i>… fueron parte de algo nuestro, algo único, algo que solo usted y yo entendemos y que hace que nuestra historia sea aún más especial. Y gracias a Dios lo encontramos, porque hasta en esos momentos difíciles estuvimos juntos, apoyándonos, sin soltarnos.</p>
+            <div class="cita-corazon">
+                <i class="fas fa-heartbeat"></i> ❀ <i class="fas fa-hand-holding-heart"></i> ❀ <i class="fas fa-feather-alt"></i>
+            </div>
+            <p>Amor… hace unos días viajé a sus tierras, y no sabe lo feliz que me hizo cumplir esa promesa. Estar con usted <span class="resaltado-suave">tres días</span>, convivir con su familia, compartir momentos reales… fue algo que nunca pensé vivir tan pronto y mucho menos de una manera tan linda. Me sentí parte de su mundo, me sentí bien recibido, querido, valorado. Y eso no se olvida. Eso se queda para siempre en el corazón.</p>
+            <p>Hicimos tantas cosas… viajamos, compartimos, comimos rico (y bastante jsjs), hicimos parrillada, fuimos a las piscinas… y en cada momento yo solo pensaba: “qué bonito es estar aquí con usted”. Porque no era el lugar, no era la actividad… era usted. Siempre es usted. Usted hace que todo valga la pena, que todo tenga sentido.</p>
+        </div>
+
+        <!-- Cuadro de momentos inolvidables -->
+        <div class="recuerdos-box">
+            <h3><i class="fas fa-camera-retro"></i> Lo que vivimos y jamás olvidaré</h3>
+            <ul>
+                <li><i class="fas fa-map-marked-alt"></i> <strong>Viajar juntos y explorar:</strong> Conocer lugares con su sonrisa iluminando cada paisaje. Esos días de aventura fueron mágicos.</li>
+                <li><i class="fas fa-utensils"></i> <strong>La parrillada y las comidas ricas:</strong> Compartir la mesa, las risas, esos instantes de felicidad plena junto a su familia que me hizo sentir en casa.</li>
+                <li><i class="fas fa-swimmer"></i> <strong>Las piscinas y el sol:</strong> Verla disfrutar, su alegría contagiosa, cada remojo se convirtió en un tesoro.</li>
+                <li><i class="fas fa-home"></i> <strong>Esos tres días en su hogar:</strong> Despertar sabiendo que usted estaba cerca, convivir con sus seres queridos, sentirme parte de su mundo… una bendición.</li>
+                <li><i class="fas fa-phone-alt"></i> <strong>Nuestra complicidad única:</strong> Hasta la anécdota del teléfono perdido fue una prueba de que juntos podemos con todo. Nada nos divide.</li>
+            </ul>
+        </div>
+
+        <div class="mensaje">
+            <p>Amor, de verdad… todo eso que vivimos no lo voy a olvidar jamás. Lo guardo en mi corazón como uno de los recuerdos más bonitos de mi vida. Y si pudiera volver a vivir esos días, lo haría una y mil veces más, solo por verla sonreír, solo por tenerla cerca, solo por sentir que por unos días el mundo se detenía y solo éramos usted y yo.</p>
+            <p>Pero también… qué doloroso fue despedirme. No sabe cuánto me costó. Todo el camino de regreso iba con el corazón apretado, llorando, sintiendo ese vacío tan grande… porque ya la estaba extrañando desde el mismo momento en que me alejaba de usted. Es un sentimiento difícil de explicar, pero es real, muy real. Porque cuando uno ama así como yo la amo a usted, separarse duele.</p>
+            <p>Y ahora… la extraño demasiado. La extraño en todo momento. Extraño verla, abrazarla, besarla, escucharla, estar a su lado. Extraño su presencia, su forma de ser, su carita, su voz… todo de usted me hace falta. A veces siento que el tiempo pasa demasiado lento cuando no la tengo cerca, y solo quiero que llegue el día en que pueda volver a verla.</p>
+        </div>
+
+        <div class="cita-poetica">
+            <i class="fas fa-quote-left" style="margin-right: 8px; color:#b98262;"></i> 
+            No hay distancia que pueda apagar un amor como el nuestro. Cada kilómetro me recuerda lo inmenso que es lo que siento por usted. 
+            <i class="fas fa-quote-right" style="margin-left: 8px; color:#b98262;"></i>
+        </div>
+
+        <div class="mensaje">
+            <p>Amor… ya son <span class="resaltado-suave">5 meses juntos</span>. 5 meses que para muchos pueden ser poco, pero para mí han significado tanto. Porque en este tiempo he aprendido que usted no es cualquier persona, usted es el amor de mi vida. Usted es con quien quiero todo: los días buenos, los días malos, los planes, los sueños, el futuro. Yo no la quiero para un rato… yo la quiero para toda mi vida.</p>
+            <p>Quiero seguir viviendo más momentos así con usted. Más viajes, más risas, más locuras, más aventuras, más días donde podamos estar juntos sin preocuparnos del tiempo. Quiero más parrilladas, más piscinas, más días en su casita, más noches a su lado… más de nosotros.</p>
+            <p>Gracias por existir, por llegar a mi vida, por hacerme sentir lo que nunca había sentido. Gracias por su amor, por su paciencia, por su forma tan bonita de ser. Gracias por esos días que me regaló, porque de verdad fueron de los mejores de mi vida.</p>
+            <p>Y aunque la distancia a veces duela… yo no me rindo con usted. Yo la elijo todos los días. La amo hoy, la amaré mañana y la amaré siempre.</p>
+            <p><strong>May… la amo demasiado.</strong> Más de lo que puedo explicar, más de lo que puedo escribir. Y no importa cuánto tiempo pase, siempre voy a querer volver a usted.</p>
+        </div>
+
+        <!-- Botón interactivo para celebrar -->
+        <div class="btn-corazon-latido">
+            <button class="btn-amor" id="btnAmorInfinito"><i class="fas fa-heart"></i> Para usted, mi niña <i class="fas fa-heart"></i></button>
+        </div>
+
+        <div class="firma">
+            Con todo el amor que cabe en mi alma,<br>
+            <div class="nombre">Su niño que la ama con todo su corazón 🤍</div>
+            <div style="font-size: 0.85rem; margin-top: 6px;">Att: el hombre que la elige cada día, hoy y siempre.</div>
+        </div>
+    </div>
+
+    <div class="footer-love">
+        <i class="fas fa-star-of-life"></i> 28 de febrero · 3 días inolvidables · 5 meses de magia <i class="fas fa-star-of-life"></i><br>
+        "No hay distancia cuando el corazón late al mismo compás" — porque usted es mi presente y mi eternidad.
+    </div>
+</div>
+
+<script>
+    // Botón de amor con efecto de lluvia de pétalos / corazones sutiles
+    const btn = document.getElementById('btnAmorInfinito');
+    if(btn) {
+        btn.addEventListener('click', function(e) {
+            // Crear un efecto de corazones y flores que suben
+            for(let i = 0; i < 18; i++) {
+                const heartOrFlower = document.createElement('i');
+                const randomType = Math.random() > 0.6 ? 'fas fa-heart' : (Math.random() > 0.5 ? 'fas fa-heart' : 'fas fa-star');
+                heartOrFlower.className = randomType;
+                heartOrFlower.style.position = 'fixed';
+                heartOrFlower.style.color = `hsl(${Math.random() * 30 + 340}, 75%, 65%)`;
+                heartOrFlower.style.fontSize = `${Math.random() * 20 + 14}px`;
+                heartOrFlower.style.left = `${Math.random() * 85 + 7}%`;
+                heartOrFlower.style.bottom = '5px';
+                heartOrFlower.style.zIndex = '1000';
+                heartOrFlower.style.pointerEvents = 'none';
+                heartOrFlower.style.opacity = '0.85';
+                heartOrFlower.style.transition = 'all 3.2s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+                document.body.appendChild(heartOrFlower);
+                
+                let posBottom = 5;
+                let opacityVal = 0.85;
+                const moveInterval = setInterval(() => {
+                    posBottom += 6;
+                    opacityVal -= 0.012;
+                    if(posBottom > window.innerHeight + 100) {
+                        clearInterval(moveInterval);
+                        heartOrFlower.remove();
+                    } else {
+                        heartOrFlower.style.bottom = posBottom + 'px';
+                        heartOrFlower.style.opacity = opacityVal;
+                        // movimiento horizontal leve
+                        let currentLeft = parseFloat(heartOrFlower.style.left);
+                        let drift = (Math.random() - 0.5) * 0.8;
+                        heartOrFlower.style.left = (currentLeft + drift) + '%';
+                    }
+                }, 50);
+                
+                setTimeout(() => {
+                    clearInterval(moveInterval);
+                    if(heartOrFlower && heartOrFlower.remove) heartOrFlower.remove();
+                }, 3500);
+            }
+            
+            // mostrar notificación tierna
+            const notificacion = document.createElement('div');
+            notificacion.innerText = '🌸 May, la amo con todo mi corazón. ¡Felices 5 meses, mi niña! 🌸';
+            notificacion.style.position = 'fixed';
+            notificacion.style.bottom = '35px';
+            notificacion.style.left = '50%';
+            notificacion.style.transform = 'translateX(-50%)';
+            notificacion.style.backgroundColor = '#fae1c1';
+            notificacion.style.color = '#a54522';
+            notificacion.style.padding = '12px 28px';
+            notificacion.style.borderRadius = '60px';
+            notificacion.style.fontWeight = '600';
+            notificacion.style.fontFamily = 'Montserrat, sans-serif';
+            notificacion.style.zIndex = '1100';
+            notificacion.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            notificacion.style.border = '1px solid #ecc096';
+            notificacion.style.backdropFilter = 'blur(5px)';
+            notificacion.style.fontSize = '0.9rem';
+            document.body.appendChild(notificacion);
+            setTimeout(() => {
+                notificacion.style.opacity = '0';
+                setTimeout(() => notificacion.remove(), 700);
+            }, 3000);
+        });
+    }
+
+    // animación sutil al cargar
+    window.addEventListener('load', () => {
+        const container = document.querySelector('.carta-container');
+        if(container) {
+            container.style.animation = 'fadeSlideUp 0.9s ease';
+        }
+        const styleAnim = document.createElement('style');
+        styleAnim.textContent = `
+            @keyframes fadeSlideUp {
+                0% { opacity: 0; transform: translateY(35px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            .carta-container {
+                animation: fadeSlideUp 0.8s ease-out;
+            }
+        `;
+        document.head.appendChild(styleAnim);
+        
+        // pequeño detalle: confeti silencioso de amor? no, solo un console de cariño
+        console.log("❤️ Carta de amor para May - 5 meses juntos, todo mi corazón es suyo.");
+    });
+</script>
+</body>
+</html>
